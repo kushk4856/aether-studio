@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+/* 
+  Tailwind v4 Configuration via CSS 
+  This forces the "selector" strategy by defining the variant manually.
+*/
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer components {
+  .glass-panel {
+    @apply bg-white/10 backdrop-blur-lg border border-white/20 shadow-xl transition-all duration-300;
+  }
+}
+
+:root {
+  --font-sans: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  @apply bg-slate-100 text-slate-900 min-h-screen overflow-x-hidden transition-colors duration-300;
+}
+
+/* Fallback/Manual overrides if needed */
+.dark body {
+  @apply bg-slate-900 text-slate-100;
+}
